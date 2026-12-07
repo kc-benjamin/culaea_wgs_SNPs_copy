@@ -20,13 +20,14 @@ source ${CONDA_BASE}/etc/profile.d/conda.sh
 conda activate /home/kcb95328/conda/envs/culaea_pkgs
 
 # Global variables
-POPULATION="/home/kcb95328/Info-Muir"
+POPULATION="/scratch/kcb95328/NoFiltering-Shunda"
+INFO="/home/kcb95328/Info-Shunda"
 GENOMEFOLDER="/home/kcb95328/genomes"
 GENOME=$(ls -1 $GENOMEFOLDER/brook_genome_hap1_v1.fasta | xargs -n 1 basename)
-VCF="/scratch/kcb95328/MuirLakeBrooks/07_vcfs_new"
-BAM="${POPULATION}/ML_bamfiles_new.txt" #this should be generated at the command line from the work dir each time this is run: find . -name "*trimmed.fastq.gz.sorted.bam" -printf "%h/%f\n" > ML_bamfiles.txt
+VCF="/scratch/kcb95328/NoFiltering-Shunda/03_vcfs"
+BAM="${INFO}/SL_bamfiles_absolute_NoFiltering.txt" #this should be generated at the command line from the work dir each time this is run: find . -name "*trimmed.fastq.gz.sorted.bam" -printf "%h/%f\n" > ML_bamfiles.txt
 echo $BAM
-SAMPS="$POPULATION/SRR_Acc_List_ML.txt"
+SAMPS="$POPULATION/SRR_Acc_List_SL.txt"
 
 #Pass the chromosome number from sbatch command
 chrom_num=$SLURM_ARRAY_TASK_ID

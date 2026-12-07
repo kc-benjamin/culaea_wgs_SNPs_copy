@@ -27,7 +27,7 @@ GENOME=$(ls -1 $GENOMEFOLDER/brook_genome_hap1_v1.fasta | xargs -n 1 basename)
 VCF="/scratch/kcb95328/NoFiltering-Shunda/03_vcfs"
 BAM="${INFO}/SL_bamfiles_absolute_NoFiltering.txt" #this should be generated at the command line from the work dir each time this is run: find . -name "*trimmed.fastq.gz.sorted.bam" -printf "%h/%f\n" > ML_bamfiles.txt
 echo $BAM
-SAMPS="$POPULATION/SRR_Acc_List_SL.txt"
+SAMPS="$INFO/SRR_Acc_List_SL.txt"
 
 #Pass the chromosome number from sbatch command
 chrom_num=$SLURM_ARRAY_TASK_ID

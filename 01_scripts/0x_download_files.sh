@@ -23,7 +23,7 @@ sample_name=$(cut -f1 ${POP}/${LIST} | sed -n "${SLURM_ARRAY_TASK_ID}p")
 
 prefetch ${sample_name} -O ${OUTDIR}
 
-fasterq-dump ${sample_name} --outdir ${OUTDIR} --threads 8
+fasterq-dump ${OUTDIR}/${sample_name} --outdir ${OUTDIR} --threads 8
 
 gzip ${OUTDIR}/${sample_name}.fastq
 

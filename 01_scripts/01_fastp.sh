@@ -17,7 +17,8 @@
 module load fastp/0.23.4-GCC-13.2.0
 
 # Variables
-INDIR="04_raw_data/split-read-files"
+POP-INFO="/home/kcb95328/Info-Muir"
+INDIR="04_raw_data"
 OUTDIR="05_trimmed_new"
 LOG="98_log_files"
 #mkdir $OUTDIR/01_reports
@@ -27,7 +28,7 @@ LOG="98_log_files"
 samp_num=$SLURM_ARRAY_TASK_ID
 
 #Pull sample name from the sample info
-sample_name=$(cut -f1 02_info_files/SRR_Acc_List_ML.txt | sed -n "${samp_num}p")
+sample_name=$(cut -f1 ${POP-INFO}/SRR_Acc_List_ML.txt | sed -n "${samp_num}p")
 #sample_name=SRR19221345
 
 fastp -w ${SLURM_CPUS_PER_TASK} --trim_poly_g --dedup \

@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --partition=batch
-#SBATCH --job-name="blast_db_create"
+#SBATCH --job-name="blast_db_tblast"
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=12
@@ -8,10 +8,16 @@
 #SBATCH --mem=600G
 #SBATCH --mail-user=kcb95328@uga.edu
 #SBATCH --mail-type=ALL
-#SBATCH --output=blast_db_create_%j.out
-#SBATCH --error=blast_db_create_%j.err
+#SBATCH --output=blast_db_tblast_%j.out
+#SBATCH --error=blast_db_tblast_%j.err
 
 cd $SLURM_SUBMIT_DIR
+ml BLAST+/2.17.0-gompi-2026.1
 
-makeblastdb -in /home/kcb95328/genomes/stickleback_v5_assembly.fa -parse_seqids -blastdb_version 5 \
-    -title "Threespine Reference - UGA" -dbtype nucl -out threespine_ref_db
+# makeblastdb -in /home/kcb95328/genomes/stickleback_v5_assembly.fa -blastdb_version 5 \
+#     -title "stickleback_v5_assembly" -dbtype nucl -out threespine_ref_nucl_db
+
+#generates the brook genome alignment in protein sequence annotation (as well as the genome)
+tblastx -query /home/kcb95328/genomes/brook_genome_hap1_v1.fa -db threespine_ref_nucl_db -out T-B_prot_align.blast
+
+tblastx -query /home/kcb95328/genomes/GCF_949316345.1_Punpun_genome.fa -db threespine_ref_nucl_db -out T-N_prot_align.blast

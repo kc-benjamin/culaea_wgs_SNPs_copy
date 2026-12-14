@@ -1,9 +1,9 @@
 #!/bin/bash
-#SBATCH --partition=batch
+#SBATCH --partition=highmem_p
 #SBATCH --job-name="blast_db_tblast"
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=32
+#SBATCH --cpus-per-task=4
 #SBATCH --time=7-00:00:00
 #SBATCH --mem=800G
 #SBATCH --mail-user=kcb95328@uga.edu

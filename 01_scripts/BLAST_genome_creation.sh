@@ -21,9 +21,9 @@ CHROMS="/home/kcb95328/genomes"
 #     -title "stickleback_v5_assembly" -dbtype nucl -out threespine_ref_nucl_db
 
 #generates the brook genome alignment in protein sequence annotation (as well as the genome)
-for i in $CHROMS
-do
-    tblastx -query $i -db threespine_ref_nucl_db -max_target_seqs 5 -out $SLURM_SUBMIT_DIR/T-B_prot_align.blast
+for chr in $CHROMS; do
+    echo "Running tblastx for $chr"
+    tblastx -query {$CHROMS}/"$chr" -db threespine_ref_nucl_db -max_target_seqs 5 -out $SLURM_SUBMIT_DIR/T-B_{$chr}_prot_align.blast
 done
 
 #tblastx -query /home/kcb95328/genomes/GCF_949316345.1_Punpun_genome.fa -db threespine_ref_nucl_db -max_target_seqs 5 -out T-N_prot_align.blast

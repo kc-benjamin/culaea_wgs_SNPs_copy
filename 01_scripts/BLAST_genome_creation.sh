@@ -5,7 +5,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
 #SBATCH --time=7-00:00:00
-#SBATCH --mem=800G
+#SBATCH --mem=600G
 #SBATCH --mail-user=kcb95328@uga.edu
 #SBATCH --mail-type=ALL
 #SBATCH --output=99_log_files/blast_db_tblast_%j.out
@@ -15,13 +15,13 @@ cd $SLURM_SUBMIT_DIR
 ml BLAST+/2.17.0-gompi-2026.1
 
 #variables
-CHROMS="/home/kcb95328/genomes"
+CHROMS="/home/kcb95328/genomes/individual-chrs"
 
 #makeblastdb -in /home/kcb95328/genomes/stickleback_v5_assembly.fa -blastdb_version 5 \
 #     -title "stickleback_v5_assembly" -dbtype nucl -out threespine_ref_nucl_db
 
 #generates the brook genome alignment in protein sequence annotation (as well as the genome)
-for chr in $CHROMS; do
+for chr in "$CHROMS"/*; do
     [[ -f "$chr" ]] || continue
     chr_name=${chr##*/}
     echo "Running tblastx for $chr"
